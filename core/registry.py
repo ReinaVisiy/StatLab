@@ -1,13 +1,13 @@
 """
 Central registry mapping every statistical law/test to its backend function
 and the UI metadata needed to render its Level 2 card, Level 3 data-entry
-page, and results page. This is the single source of truth for navigation
-so that Level 2/3 page rendering can be generic (per project rule: zero
-duplicate logic).
+page, and results page. This is the single source of truth for navigation,
+so Level 2/3 page rendering can stay generic instead of duplicating logic
+per test.
 """
 
 # ---------------------------------------------------------------------------
-# Entry-pattern codes (see spec section 3, DATA ENTRY PATTERN):
+# Entry-pattern codes:
 #   D = probability law calculator (params + query_type + k/a/b)
 #   A = summary-stats OR raw-data single/two-group parametric test
 #   B = one dataset per group, multiple groups (table, ragged columns ok)

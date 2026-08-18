@@ -181,33 +181,25 @@ def _alpha_tail_inputs(item_id, tails=True, lang="en"):
 
 
 def _numeric_table(item_id, name, columns, min_rows=0, lang="en"):
-    """Interactive table-building input.
+    """Interactive table-building input: one field per column plus an
+    Enter/Add action appends a confirmed row. The table itself is a
+    read-only st.dataframe, so a stray click or keystroke can't silently
+    change a value; editing a row means selecting it from a dropdown,
+    which loads its values into a small edit form (select-then-save,
+    not an always-live grid). Per-row delete and clear-all remain.
 
-    Per spec: one input field (one per column here) + an Enter/Add action
-    appends a confirmed row to the table below. The table itself is
-    read-only (a plain st.dataframe) so a stray click or keystroke can't
-    silently change a value; to edit a row the person selects it from a
-    dropdown, which loads its current values into a small edit form —
-    editing is then a deliberate select-then-save action rather than an
-    always-live grid. Per-row delete and a clear-all action remain.
+    Row creation goes through a small st.form instead of st.data_editor's
+    own dynamic add-row flow because that flow may not commit a freshly
+    added row into the returned dataframe until a second edit round-trip.
+    A form's submit-on-Enter is a single, reliable rerun, so new rows
+    always appear on the first try.
 
-    Row *creation* goes through a small st.form rather than relying on
-    st.data_editor's own dynamic "+ add row" affordance: that built-in
-    add-row flow has a known commit-timing quirk where the very first
-    Enter/blur on a freshly-added row doesn't make it into the returned
-    dataframe until a second edit round-trip -- exactly the "first entry
-    disappears" symptom. A form's submit-on-Enter is a single, reliable
-    script rerun, so newly entered rows always appear on the first try.
-
-    min_rows defaults to 0: for the ordinary "keep adding confirmed rows"
-    use case, pre-seeding blank rows served no purpose once row creation
-    went through the add-row form above -- new rows were always appended
-    *after* the leftover blanks, so the table looked like it was "filling
-    from the bottom" while empty rows sat untouched at the top. Only pass
-    a nonzero min_rows for genuinely positional grids, where row i has a
-    fixed meaning (e.g. "Factor A level i") set by a row-count input
-    elsewhere on the page and read back with df.head(n_rows) -- there,
-    the pre-sized rows are the whole point, not accumulation filler.
+    min_rows is only for positional tables, where row i has a fixed
+    meaning (e.g. "Factor A level i") set by a row-count input elsewhere
+    on the page and read back with df.head(n_rows); there the pre-sized
+    rows are the point. Accumulating tables (the default, min_rows=0)
+    start empty, since pre-seeded blank rows would just sit above the
+    entries a person adds.
     """
     key = _state_key(item_id, f"table_{name}")
     if key not in st.session_state:

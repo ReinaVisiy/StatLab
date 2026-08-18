@@ -1,63 +1,63 @@
-# StatLab — Statistical Analysis Suite
+# StatLab: Statistical Analysis Suite
 
 StatLab is a Python/Streamlit application for performing classical
-statistical calculations — probability laws, descriptive statistics,
+statistical calculations (probability laws, descriptive statistics,
 hypothesis tests, ANOVA, correlation, regression, and goodness-of-fit
-testing — with full step-by-step working shown for every result, not
-just a final number.
+testing), with step-by-step working shown for each result, not just
+a final number.
 
-Every statistical procedure is implemented as a pure, self-contained
-function (validate inputs → compute → return a structured result),
+Each statistical procedure is implemented as a pure, self-contained
+function (validate inputs, compute, return a structured result),
 built on `scipy.stats` distribution objects and `statsmodels`, so no
-statistical table or formula is ever hardcoded.
+statistical table or formula is hardcoded.
 
-> **Status:** complete. The calculation engine (probability laws,
-> descriptive statistics, every hypothesis test, ANOVA, correlation,
-> regression, and goodness-of-fit), the full Streamlit front-end
-> (`app.py`, 3-level navigation, all data-entry and results pages),
-> full English/French localization (every computed step, hypothesis,
-> conclusion, and validation error — not just static UI labels), and
-> CSV/PNG/PDF export are all built, wired together, and verified to
-> run end-to-end with no errors.
+> **Status:** Functional and deployed. The statistical calculation
+> modules, Streamlit interface (3-level navigation, data-entry and
+> results pages), English/French localization, and CSV/PNG/PDF export
+> are implemented and working. Automated tests cover the calculation
+> engine (probability laws, descriptive statistics, parametric and
+> non-parametric tests, ANOVA) and registry/UI infrastructure;
+> correlation, regression, and goodness-of-fit modules do not yet
+> have dedicated automated test coverage (see Running tests below).
 
 ## Features
 
-- **Discrete probability laws** — Bernoulli, Binomial, Poisson,
+- **Discrete probability laws**: Bernoulli, Binomial, Poisson,
   Geometric, Negative Binomial, Hypergeometric, Discrete Uniform,
   Multinomial. PMF, CDF, survival, range, and inverse queries with
   full properties (mean, variance, mode, median, skewness) and
   PMF plots.
-- **Continuous probability laws** — Normal, Standard Normal,
+- **Continuous probability laws**: Normal, Standard Normal,
   Student's t, Chi-Square, F, Exponential, Continuous Uniform, Gamma,
   Beta, Lognormal, Cauchy, Laplace. PDF, CDF, survival, range, and
   inverse (ppf) queries with full properties and PDF plots.
-- **Descriptive statistics** — discrete and continuous univariate
+- **Descriptive statistics**: discrete and continuous univariate
   statistics (mean, mode, median, variance, quartiles, coefficient of
   variation, skewness, kurtosis, Gini index, Lorenz curve), automatic
   class continuity correction, mass-frequency and mass-median
   calculation for grouped continuous data, and bivariate statistics
   (covariance, correlation, inter/intra-variance).
-- **Parametric tests** — one/two-sample and paired z/t-tests,
+- **Parametric tests**: one/two-sample and paired z/t-tests,
   one/two-proportion z-tests, F-test for variance equality,
   confidence intervals, sample size calculator. Every test supports
   both raw-data and summary-statistics input.
-- **Non-parametric tests** — Mann-Whitney U, Wilcoxon signed-rank,
+- **Non-parametric tests**: Mann-Whitney U, Wilcoxon signed-rank,
   Kruskal-Wallis, Sign test, Runs test.
-- **ANOVA** — one-way (with Tukey HSD post-hoc), two-way without
+- **ANOVA**: one-way (with Tukey HSD post-hoc), two-way without
   replication, two-way with replication (interaction tested first),
   Bartlett's and Levene's tests for variance homogeneity.
-- **Correlation** — Pearson, Kendall's tau, Spearman, and a full
+- **Correlation**: Pearson, Kendall's tau, Spearman, and a full
   correlation matrix with eigen-decomposition.
-- **Regression** — simple linear, multiple linear, and polynomial
+- **Regression**: simple linear, multiple linear, and polynomial
   regression, each with full ANOVA breakdown, residual diagnostics,
   and prediction.
-- **Goodness of fit** — chi-square GOF test for every discrete and
+- **Goodness of fit**: chi-square GOF test for every discrete and
   continuous law above, plus the chi-square test of independence
   (with Cramér's V effect size).
-- **Bilingual UI text** — English/French display strings throughout,
+- **Bilingual UI text**: English/French display strings throughout,
   including hypotheses, conclusions, assumption checks, and validation
   error messages (code and logic remain in English).
-- **Exports** — CSV download for every data/result table, PNG download
+- **Exports**: CSV download for every data/result table, PNG download
   for every plot, and a full PDF report per result (hypotheses,
   decision, statistic/p-value/critical-value, conclusion, properties,
   the plot, full step-by-step working, and any extra tables).
@@ -94,7 +94,7 @@ applicable, cross-checks against scipy directly) for the core discrete/
 continuous laws, descriptive stats, parametric/non-parametric tests, and
 ANOVA, plus a registry smoke test that every registered tool actually
 imports and runs. It doesn't yet cover correlation, regression, or the
-goodness-of-fit modules — contributions welcome.
+goodness-of-fit modules (contributions welcome).
 
 ```bash
 pip install -r requirements.txt pytest
@@ -116,7 +116,7 @@ pytest test_suite/ -q
 6. Download any table as CSV, any plot as PNG, or the whole result as
    a PDF report, directly from the results page.
 
-No sample or preloaded data is bundled — all input comes from what
+No sample or preloaded data is bundled: all input comes from what
 you enter or upload.
 
 ## File structure
@@ -144,16 +144,15 @@ StatLab/
 │   ├── regression/                 # Simple/multiple/polynomial regression
 │   └── goodness_of_fit/            # GOF test for every law, plus chi-square
 │                                    # independence/homogeneity tests
-├── test_suite/                     # pytest suite (148 tests)
+├── test_suite/                     # pytest suite (190 tests)
 ├── requirements.txt
 ├── .gitignore
 └── README.md
 ```
 
 ## Deployment (Streamlit Community Cloud)
-Deployed!!!
 
-url: https://statistics-laboratory.streamlit.app/
+Live at: https://statistics-laboratory.streamlit.app/
 
 ## License
 

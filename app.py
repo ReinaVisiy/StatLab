@@ -1,7 +1,9 @@
 """
-StatLab — main Streamlit entry point.
-Manual session-state router (per spec section 3, this is an allowed
-alternative to Streamlit's native multi-page mechanism).
+StatLab: Streamlit entry point.
+
+Uses a manual session-state router instead of Streamlit's native
+multi-page mechanism, since navigation needs to carry suite/item
+selection state between pages.
 """
 import streamlit as st
 
@@ -13,7 +15,6 @@ from i18n.translations import t
 st.set_page_config(page_title="StatLab", page_icon="📊", layout="wide")
 set_custom_theme()
 
-# --- session defaults ---
 if "page" not in st.session_state:
     st.session_state.page = "home"
 if "current_suite" not in st.session_state:
@@ -23,7 +24,6 @@ if "current_item" not in st.session_state:
 if "lang" not in st.session_state:
     st.session_state.lang = "en"
 
-# --- sidebar ---
 with st.sidebar:
     st.markdown("## 📊 StatLab")
     lang_choice = st.radio(t("language_select", st.session_state.lang), ["English", "Français"],
@@ -46,7 +46,6 @@ with st.sidebar:
             st.session_state.current_item = None
             st.rerun()
 
-# --- router ---
 page = st.session_state.page
 if page == "home":
     render_home()
