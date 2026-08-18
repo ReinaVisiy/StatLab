@@ -129,7 +129,7 @@ def _law_items():
     items = []
     for suite_key in ("discrete", "continuous"):
         for item in SUITES[suite_key]["items"]:
-            if item["entry"] == "D" and item.get("params_spec"):
+            if item["entry"] == "DISTRIBUTION" and item.get("params_spec"):
                 items.append((suite_key, item))
     return items
 

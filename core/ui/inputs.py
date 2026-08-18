@@ -71,7 +71,7 @@ def render_detail(suite_key, item_id):
     error = None
 
     try:
-        if entry == "D":
+        if entry == "DISTRIBUTION":
             solvable_params = [spec for spec in item["params_spec"] if is_solvable_param(spec)]
             is_discrete_law = "P(X=k)" in item["query_types"]
             solve_query_types = SOLVABLE_QUERY_TYPES_DISCRETE if is_discrete_law else SOLVABLE_QUERY_TYPES_CONTINUOUS
@@ -166,12 +166,12 @@ def render_detail(suite_key, item_id):
                     freqs = freqs * total_n
             call_kwargs = dict(classes=classes, frequencies=list(freqs))
 
-        elif entry in ("C", "C_DESC", "SLR", "POLY_REG"):
+        elif entry in ("BIVARIATE_TEST", "BIVARIATE_DESC", "SLR", "POLY_REG"):
             df = _numeric_table(item_id, "data", ["X", "Y"], lang=lang)
             x = _col_to_array(df["X"]); y = _col_to_array(df["Y"])
             n = min(len(x), len(y))
             x, y = x[:n], y[:n]
-            if entry == "C_DESC":
+            if entry == "BIVARIATE_DESC":
                 call_kwargs = dict(x=x, y=y)
             elif entry == "SLR":
                 alpha, _ = _alpha_tail_inputs(item_id, tails=False, lang=lang)
@@ -188,7 +188,7 @@ def render_detail(suite_key, item_id):
                     extra["confidence_level"] = 1 - alpha
                 call_kwargs = dict(data1=x, data2=y, alternative=alternative, alpha=alpha, **extra)
 
-        elif entry == "A1":
+        elif entry == "ONE_SAMPLE":
             mode = st.radio(f"{t('summary_stats_toggle', lang)} / {t('raw_data_toggle', lang)}",
                              [t("raw_data_toggle", lang), t("summary_stats_toggle", lang)], key=_state_key(item_id, "mode"))
             mu0 = st.number_input("Hypothesized mean (μ₀)", value=0.0, key=_state_key(item_id, "mu0"))
@@ -208,7 +208,7 @@ def render_detail(suite_key, item_id):
             if item_id == "z_test_one_sample":
                 call_kwargs["pop_std"] = pop_std
 
-        elif entry == "B2":
+        elif entry == "TWO_SAMPLE":
             supports_summary = item_id in ("t_test_two_sample", "t_test_paired", "f_test_variance")
             mode = "raw"
             if supports_summary:
@@ -260,7 +260,7 @@ def render_detail(suite_key, item_id):
                 elif item_id == "t_test_paired":
                     call_kwargs = dict(mean_diff=mean_diff, std_diff=std_diff, n_pairs=n_pairs, mu0=mu0, alternative=alternative, alpha=alpha)
 
-        elif entry == "BN":
+        elif entry == "MULTI_GROUP":
             n_groups = st.number_input("Number of groups", min_value=2, max_value=10, value=3, step=1, key=_state_key(item_id, "ngroups"))
             cols = [f"Group {chr(65+i)}" for i in range(int(n_groups))]
             df = _numeric_table(item_id, "data", cols, lang=lang)
@@ -276,14 +276,14 @@ def render_detail(suite_key, item_id):
                 alpha, _ = _alpha_tail_inputs(item_id, tails=False, lang=lang)
                 call_kwargs = dict(groups=groups, alpha=alpha)
 
-        elif entry == "PROP1":
+        elif entry == "ONE_PROPORTION":
             x_successes = st.number_input("Number of successes (x)", min_value=0, value=20, step=1, key=_state_key(item_id, "x"))
             n_trials = st.number_input("Number of trials (n)", min_value=1, value=50, step=1, key=_state_key(item_id, "n"))
             p0 = st.slider("Hypothesized proportion p₀", 0.0, 1.0, 0.5, key=_state_key(item_id, "p0"))
             alpha, alternative = _alpha_tail_inputs(item_id, lang=lang)
             call_kwargs = dict(x_successes=x_successes, n_trials=n_trials, p0=p0, alternative=alternative, alpha=alpha)
 
-        elif entry == "PROP2":
+        elif entry == "TWO_PROPORTION":
             c1, c2 = st.columns(2)
             with c1:
                 x1 = st.number_input("Successes group 1 (x1)", min_value=0, value=20, step=1, key=_state_key(item_id, "x1"))
@@ -340,7 +340,7 @@ def render_detail(suite_key, item_id):
                     call_kwargs["x_successes2"] = st.number_input("Successes 2 (x2)", min_value=0, value=25, step=1, key=_state_key(item_id, "x2"))
                     call_kwargs["n_trials2"] = st.number_input("Trials 2 (n2)", min_value=1, value=50, step=1, key=_state_key(item_id, "n2"))
 
-        elif entry == "SS":
+        elif entry == "SAMPLE_SIZE":
             calc_type = st.selectbox("Calculate sample size for", ["mean", "proportion"], key=_state_key(item_id, "calctype"))
             confidence_level = st.select_slider("Confidence level", options=[0.90, 0.95, 0.99], value=0.95, key=_state_key(item_id, "conf"))
             margin_of_error = st.number_input("Desired margin of error", value=0.05, min_value=0.0001, key=_state_key(item_id, "moe"))
@@ -359,7 +359,7 @@ def render_detail(suite_key, item_id):
             if cutoff == "custom":
                 call_kwargs["custom_cutoff"] = st.number_input("Custom cutoff value", value=0.0, key=_state_key(item_id, "cc"))
 
-        elif entry == "MATRIX":
+        elif entry == "FACTOR_GRID":
             n_rows = st.number_input("Number of Factor A levels (rows)", min_value=2, max_value=10, value=3, step=1, key=_state_key(item_id, "nrows"))
             n_cols = st.number_input("Number of Factor B levels (columns)", min_value=2, max_value=10, value=3, step=1, key=_state_key(item_id, "ncols"))
             cols = [f"B{i+1}" for i in range(int(n_cols))]
@@ -489,6 +489,6 @@ def render_detail(suite_key, item_id):
             with st.spinner(t("computing_spinner", lang)):
                 result = safe_compute(func, **call_kwargs)
             st.session_state[f"result__{item_id}"] = result
-            if entry == "D":
+            if entry == "DISTRIBUTION":
                 st.session_state[f"lawparams__{item_id}"] = call_kwargs.get("params", {})
         _nav("results", suite=suite_key, item=item_id)

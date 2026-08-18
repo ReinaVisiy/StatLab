@@ -51,7 +51,7 @@ def render_results(suite_key, item_id):
         st.info(t("no_result_yet", lang))
         return
 
-    if item["entry"] == "D":
+    if item["entry"] == "DISTRIBUTION":
         law_params = st.session_state.get(f"lawparams__{item_id}", {})
         symbol = NOTATION_SYMBOLS.get(item_id, _item_name(item, lang))
         if item_id == "standard_normal":
