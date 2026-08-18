@@ -201,7 +201,7 @@ def render_detail(suite_key, item_id):
                 call_kwargs = dict(data_input=data_arr, mu0=mu0, alternative=alternative, alpha=alpha)
             else:
                 sample_mean = st.number_input("Sample mean", value=0.0, key=_state_key(item_id, "sm"))
-                sample_size = st.number_input("Sample size (n)", value=30, min_value=2, step=1, key=_state_key(item_id, "sn"))
+                sample_size = st.number_input(t("sample_size_n", lang), value=30, min_value=2, step=1, key=_state_key(item_id, "sn"))
                 call_kwargs = dict(sample_mean=sample_mean, sample_size=sample_size, mu0=mu0, alternative=alternative, alpha=alpha)
                 if item_id == "t_test_one_sample":
                     call_kwargs["sample_std"] = st.number_input("Sample std dev", value=1.0, min_value=0.0001, key=_state_key(item_id, "ss"))

@@ -73,7 +73,7 @@ TRANSLATIONS = {
         "decision_fail": "fail",
 
         # --- Assumption / diagnostic labels ---
-        "assumptions_title": "Assumptions Checked",
+        "assumption_checks_title": "Assumptions Checked",
         "assumption_normality": "Normality",
         "assumption_equal_variance": "Equal Variances",
         "assumption_independence": "Independence of Observations",
@@ -94,6 +94,7 @@ TRANSLATIONS = {
         "standard_error": "Standard Error",
         "comparison_title": "Statistic vs Critical Value",
         "sample_size": "Sample size (n)",
+        "additional_details_title": "Additional Details",
 
         # --- GOF-specific ---
         "gof_h0_template": "The data follows the {dist} distribution.",
@@ -371,7 +372,7 @@ TRANSLATIONS = {
         "decision_fail": "fail",
 
         # --- Assumption / diagnostic labels ---
-        "assumptions_title": "Hypothèses vérifiées",
+        "assumption_checks_title": "Hypothèses vérifiées",
         "assumption_normality": "Normalité",
         "assumption_equal_variance": "Égalité des variances",
         "assumption_independence": "Indépendance des observations",
@@ -392,6 +393,7 @@ TRANSLATIONS = {
         "standard_error": "Erreur type",
         "comparison_title": "Statistique vs valeur critique",
         "sample_size": "Taille de l'échantillon (n)",
+        "additional_details_title": "Détails supplémentaires",
 
         # --- GOF-specific ---
         "gof_h0_template": "Les données suivent la distribution {dist}.",
@@ -526,7 +528,6 @@ TRANSLATIONS = {
         "err_must_be_in_range": "Le paramètre « {label} » doit être dans l'intervalle {l_bracket}{lower}, {upper}{u_bracket}. Fourni : {x}",
         "err_must_be_positive_integer": "Le paramètre « {label} » doit être un entier positif (> 0). Fourni : {x}",
         "err_must_be_non_negative_integer": "Le paramètre « {label} » doit être un entier non négatif (>= 0). Fourni : {x}",
-        "suites_section_label": "Suites",
         "suites_section_label": "Suites",
         "sample_size_n": "Taille de l'échantillon (n)",
         "range_label": "Étendue",

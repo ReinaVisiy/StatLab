@@ -270,7 +270,7 @@ def render_results(suite_key, item_id):
                   "table", "lorenz_curve", "boxplot_data", "scatter_data"}
     extra_keys = [k for k in result.keys() if k not in known_keys]
     if extra_keys:
-        with st.expander("Additional Details"):
+        with st.expander(t("additional_details_title", lang)):
             for k in extra_keys:
                 v = result[k]
                 st.markdown(f"**{k.replace('_', ' ').title()}**")
