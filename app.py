@@ -9,7 +9,7 @@ import streamlit as st
 
 from core.helpers import set_custom_theme
 from core.registry import SUITES
-from core.ui_engine import render_home, render_suite, render_detail, render_results
+from core.ui import render_home, render_suite, render_detail, render_results
 from i18n.translations import t
 
 st.set_page_config(page_title="StatLab", page_icon="📊", layout="wide")

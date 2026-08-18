@@ -128,8 +128,12 @@ StatLab/
 │   ├── helpers.py                  # Shared utilities, plotting, formatting, downloads
 │   ├── param_validation.py         # Input validation helpers
 │   ├── registry.py                 # Suite/tool registry powering the 3-level nav
-│   ├── ui_engine.py                # Streamlit page rendering (entry/results pages)
-│   └── report_pdf.py               # Full-report PDF export
+│   ├── report_pdf.py               # Full-report PDF export
+│   └── ui/                         # Streamlit page rendering (entry/results pages)
+│       ├── navigation.py          # Home and suite (Level 1/2) pages
+│       ├── inputs.py              # Level 3 data-entry dispatch + widgets
+│       ├── tables.py              # Row-building table widget
+│       └── results.py             # Results page rendering
 ├── i18n/
 │   └── translations.py             # EN/FR display strings
 ├── laws/
