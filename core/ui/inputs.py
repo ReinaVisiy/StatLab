@@ -112,7 +112,7 @@ def render_detail(suite_key, item_id):
                 if query_type in ("P(X=k)", "P(X<=k)", "P(X<k)", "P(X>k)", "P(X>=k)"):
                     k = st.number_input(t("k_label", lang), value=1.0, key=_state_key(item_id, "k"))
                 elif query_type in ("P(X<=a)", "P(X<a)", "P(X>a)", "P(X>=a)"):
-                    k = st.number_input("a", value=0.0, key=_state_key(item_id, "k_as_a"))
+                    k = st.number_input(t("a_lower_label", lang), value=0.0, key=_state_key(item_id, "k_as_a"))
                 elif query_type == "f(x)":
                     k = st.number_input(t("x_label", lang), value=0.0, key=_state_key(item_id, "x"))
                 elif query_type == "P(a<=X<=b)":
@@ -175,11 +175,11 @@ def render_detail(suite_key, item_id):
                 call_kwargs = dict(x=x, y=y)
             elif entry == "SLR":
                 alpha, _ = _alpha_tail_inputs(item_id, tails=False, lang=lang)
-                x_predict = st.number_input("Predict Y at X =", value=float(np.mean(x)) if n else 0.0, key=_state_key(item_id, "xpred"))
+                x_predict = st.number_input(t("predict_y_at_x_label", lang), value=float(np.mean(x)) if n else 0.0, key=_state_key(item_id, "xpred"))
                 call_kwargs = dict(x_data=x, y_data=y, x_predict=x_predict, alpha=alpha)
             elif entry == "POLY_REG":
                 alpha, _ = _alpha_tail_inputs(item_id, tails=False, lang=lang)
-                degree = st.slider("Polynomial degree", 1, 5, 2, key=_state_key(item_id, "degree"))
+                degree = st.slider(t("polynomial_degree_label", lang), 1, 5, 2, key=_state_key(item_id, "degree"))
                 call_kwargs = dict(x_data=x, y_data=y, degree=degree, alpha=alpha)
             else:
                 alpha, alternative = _alpha_tail_inputs(item_id, lang=lang)
@@ -191,20 +191,20 @@ def render_detail(suite_key, item_id):
         elif entry == "ONE_SAMPLE":
             mode = st.radio(f"{t('summary_stats_toggle', lang)} / {t('raw_data_toggle', lang)}",
                              [t("raw_data_toggle", lang), t("summary_stats_toggle", lang)], key=_state_key(item_id, "mode"))
-            mu0 = st.number_input("Hypothesized mean (μ₀)", value=0.0, key=_state_key(item_id, "mu0"))
+            mu0 = st.number_input(t("hypothesized_mean_label", lang), value=0.0, key=_state_key(item_id, "mu0"))
             if item_id == "z_test_one_sample":
-                pop_std = st.number_input("Population σ (known)", value=1.0, min_value=0.0001, key=_state_key(item_id, "popstd"))
+                pop_std = st.number_input(t("population_sigma_known_label", lang), value=1.0, min_value=0.0001, key=_state_key(item_id, "popstd"))
             alpha, alternative = _alpha_tail_inputs(item_id, lang=lang)
             if mode == t("raw_data_toggle", lang):
                 df = _numeric_table(item_id, "data", ["value"], lang=lang)
                 data_arr = _col_to_array(df["value"])
                 call_kwargs = dict(data_input=data_arr, mu0=mu0, alternative=alternative, alpha=alpha)
             else:
-                sample_mean = st.number_input("Sample mean", value=0.0, key=_state_key(item_id, "sm"))
+                sample_mean = st.number_input(t("sample_mean_label", lang), value=0.0, key=_state_key(item_id, "sm"))
                 sample_size = st.number_input(t("sample_size_n", lang), value=30, min_value=2, step=1, key=_state_key(item_id, "sn"))
                 call_kwargs = dict(sample_mean=sample_mean, sample_size=sample_size, mu0=mu0, alternative=alternative, alpha=alpha)
                 if item_id == "t_test_one_sample":
-                    call_kwargs["sample_std"] = st.number_input("Sample std dev", value=1.0, min_value=0.0001, key=_state_key(item_id, "ss"))
+                    call_kwargs["sample_std"] = st.number_input(t("sample_std_dev_label", lang), value=1.0, min_value=0.0001, key=_state_key(item_id, "ss"))
             if item_id == "z_test_one_sample":
                 call_kwargs["pop_std"] = pop_std
 
@@ -227,46 +227,48 @@ def render_detail(suite_key, item_id):
                 elif item_id == "mann_whitney":
                     call_kwargs = dict(data1=g1, data2=g2, alternative=alternative, alpha=alpha)
                 elif item_id in ("wilcoxon_signed_rank", "sign_test"):
-                    mu0 = st.number_input("μ₀ (if single sample vs hypothesized value; ignored if two columns filled)", value=0.0, key=_state_key(item_id, "mu0"))
+                    mu0 = st.number_input(t("mu0_single_or_ignored_label", lang), value=0.0, key=_state_key(item_id, "mu0"))
                     call_kwargs = dict(data1=g1, data2=g2 if len(g2) else None, mu0=mu0, alternative=alternative, alpha=alpha)
             else:
                 c1, c2 = st.columns(2)
                 with c1:
                     st.markdown(f"**{t('group_label', lang)} 1**")
                     if item_id == "t_test_two_sample":
-                        mean1 = st.number_input("Mean 1", value=0.0, key=_state_key(item_id, "m1"))
-                        std1 = st.number_input("Std 1", value=1.0, min_value=0.0001, key=_state_key(item_id, "s1"))
-                        n1 = st.number_input("n 1", value=30, min_value=2, step=1, key=_state_key(item_id, "n1"))
+                        mean1 = st.number_input(t("mean_1_label", lang), value=0.0, key=_state_key(item_id, "m1"))
+                        std1 = st.number_input(t("std_1_label", lang), value=1.0, min_value=0.0001, key=_state_key(item_id, "s1"))
+                        n1 = st.number_input(t("n_1_label", lang), value=30, min_value=2, step=1, key=_state_key(item_id, "n1"))
                     elif item_id == "f_test_variance":
-                        var1 = st.number_input("Variance 1", value=1.0, min_value=0.0001, key=_state_key(item_id, "v1"))
-                        n1 = st.number_input("n 1", value=30, min_value=2, step=1, key=_state_key(item_id, "n1"))
+                        var1 = st.number_input(t("variance_1_label", lang), value=1.0, min_value=0.0001, key=_state_key(item_id, "v1"))
+                        n1 = st.number_input(t("n_1_label", lang), value=30, min_value=2, step=1, key=_state_key(item_id, "n1"))
                     elif item_id == "t_test_paired":
-                        mean_diff = st.number_input("Mean of differences", value=0.0, key=_state_key(item_id, "md"))
-                        std_diff = st.number_input("Std dev of differences", value=1.0, min_value=0.0001, key=_state_key(item_id, "sd"))
-                        n_pairs = st.number_input("Number of pairs", value=10, min_value=2, step=1, key=_state_key(item_id, "np"))
-                        mu0 = st.number_input("μ₀ (hypothesized diff)", value=0.0, key=_state_key(item_id, "mu0p"))
+                        mean_diff = st.number_input(t("mean_of_differences_label", lang), value=0.0, key=_state_key(item_id, "md"))
+                        std_diff = st.number_input(t("std_dev_of_differences_label", lang), value=1.0, min_value=0.0001, key=_state_key(item_id, "sd"))
+                        n_pairs = st.number_input(t("number_of_pairs_label", lang), value=10, min_value=2, step=1, key=_state_key(item_id, "np"))
+                        mu0 = st.number_input(t("mu0_hyp_diff_label", lang), value=0.0, key=_state_key(item_id, "mu0p"))
                 if item_id in ("t_test_two_sample", "f_test_variance"):
                     with c2:
                         st.markdown(f"**{t('group_label', lang)} 2**")
                         if item_id == "t_test_two_sample":
-                            mean2 = st.number_input("Mean 2", value=0.0, key=_state_key(item_id, "m2"))
-                            std2 = st.number_input("Std 2", value=1.0, min_value=0.0001, key=_state_key(item_id, "s2"))
-                            n2 = st.number_input("n 2", value=30, min_value=2, step=1, key=_state_key(item_id, "n2"))
+                            mean2 = st.number_input(t("mean_2_label", lang), value=0.0, key=_state_key(item_id, "m2"))
+                            std2 = st.number_input(t("std_2_label", lang), value=1.0, min_value=0.0001, key=_state_key(item_id, "s2"))
+                            n2 = st.number_input(t("n_2_label", lang), value=30, min_value=2, step=1, key=_state_key(item_id, "n2"))
                             call_kwargs = dict(mean1=mean1, std1=std1, n1=n1, mean2=mean2, std2=std2, n2=n2, alternative=alternative, alpha=alpha)
                         elif item_id == "f_test_variance":
-                            var2 = st.number_input("Variance 2", value=1.0, min_value=0.0001, key=_state_key(item_id, "v2"))
-                            n2 = st.number_input("n 2", value=30, min_value=2, step=1, key=_state_key(item_id, "n2"))
+                            var2 = st.number_input(t("variance_2_label", lang), value=1.0, min_value=0.0001, key=_state_key(item_id, "v2"))
+                            n2 = st.number_input(t("n_2_label", lang), value=30, min_value=2, step=1, key=_state_key(item_id, "n2"))
                             call_kwargs = dict(var1=var1, n1=n1, var2=var2, n2=n2, alternative=alternative, alpha=alpha)
                 elif item_id == "t_test_paired":
                     call_kwargs = dict(mean_diff=mean_diff, std_diff=std_diff, n_pairs=n_pairs, mu0=mu0, alternative=alternative, alpha=alpha)
 
         elif entry == "MULTI_GROUP":
-            n_groups = st.number_input("Number of groups", min_value=2, max_value=10, value=3, step=1, key=_state_key(item_id, "ngroups"))
+            n_groups = st.number_input(t("number_of_groups_label", lang), min_value=2, max_value=10, value=3, step=1, key=_state_key(item_id, "ngroups"))
             cols = [f"Group {chr(65+i)}" for i in range(int(n_groups))]
             df = _numeric_table(item_id, "data", cols, lang=lang)
             groups = [_col_to_array(df[c]).tolist() for c in cols]
             if item_id == "levene_test":
-                center = st.selectbox("Centering", ["median", "mean"], key=_state_key(item_id, "center"))
+                center = st.selectbox(t("centering_label", lang), ["median", "mean"],
+                                       format_func=lambda v: t("center_median_label", lang) if v == "median" else t("center_mean_label", lang),
+                                       key=_state_key(item_id, "center"))
                 alpha, _ = _alpha_tail_inputs(item_id, tails=False, lang=lang)
                 call_kwargs = dict(groups=groups, center=center, alpha=alpha)
             elif item_id == "anova_one_way":
@@ -277,46 +279,53 @@ def render_detail(suite_key, item_id):
                 call_kwargs = dict(groups=groups, alpha=alpha)
 
         elif entry == "ONE_PROPORTION":
-            x_successes = st.number_input("Number of successes (x)", min_value=0, value=20, step=1, key=_state_key(item_id, "x"))
-            n_trials = st.number_input("Number of trials (n)", min_value=1, value=50, step=1, key=_state_key(item_id, "n"))
-            p0 = st.slider("Hypothesized proportion p₀", 0.0, 1.0, 0.5, key=_state_key(item_id, "p0"))
+            x_successes = st.number_input(t("number_of_successes_label", lang), min_value=0, value=20, step=1, key=_state_key(item_id, "x"))
+            n_trials = st.number_input(t("number_of_trials_label", lang), min_value=1, value=50, step=1, key=_state_key(item_id, "n"))
+            p0 = st.slider(t("hypothesized_proportion_label", lang), 0.0, 1.0, 0.5, key=_state_key(item_id, "p0"))
             alpha, alternative = _alpha_tail_inputs(item_id, lang=lang)
             call_kwargs = dict(x_successes=x_successes, n_trials=n_trials, p0=p0, alternative=alternative, alpha=alpha)
 
         elif entry == "TWO_PROPORTION":
             c1, c2 = st.columns(2)
             with c1:
-                x1 = st.number_input("Successes group 1 (x1)", min_value=0, value=20, step=1, key=_state_key(item_id, "x1"))
-                n1 = st.number_input("Trials group 1 (n1)", min_value=1, value=50, step=1, key=_state_key(item_id, "n1"))
+                x1 = st.number_input(t("successes_group1_label", lang), min_value=0, value=20, step=1, key=_state_key(item_id, "x1"))
+                n1 = st.number_input(t("trials_group1_label", lang), min_value=1, value=50, step=1, key=_state_key(item_id, "n1"))
             with c2:
-                x2 = st.number_input("Successes group 2 (x2)", min_value=0, value=25, step=1, key=_state_key(item_id, "x2"))
-                n2 = st.number_input("Trials group 2 (n2)", min_value=1, value=50, step=1, key=_state_key(item_id, "n2"))
+                x2 = st.number_input(t("successes_group2_label", lang), min_value=0, value=25, step=1, key=_state_key(item_id, "x2"))
+                n2 = st.number_input(t("trials_group2_label", lang), min_value=1, value=50, step=1, key=_state_key(item_id, "n2"))
             alpha, alternative = _alpha_tail_inputs(item_id, lang=lang)
             call_kwargs = dict(x1=x1, n1=n1, x2=x2, n2=n2, alternative=alternative, alpha=alpha)
 
         elif entry == "CI":
-            ci_type = st.selectbox("What are you estimating?",
+            ci_type = st.selectbox(t("ci_estimating_label", lang),
                                     ["mean_t", "mean_z", "proportion", "diff_means", "diff_proportions"],
+                                    format_func=lambda v: {
+                                        "mean_t": t("ci_mean_t_label", lang),
+                                        "mean_z": t("ci_mean_z_label", lang),
+                                        "proportion": t("ci_proportion_label", lang),
+                                        "diff_means": t("ci_diff_means_label", lang),
+                                        "diff_proportions": t("ci_diff_proportions_label", lang),
+                                    }[v],
                                     key=_state_key(item_id, "citype"))
-            confidence_level = st.select_slider("Confidence level", options=[0.90, 0.95, 0.99], value=0.95, key=_state_key(item_id, "conf"))
+            confidence_level = st.select_slider(t("confidence_level_label", lang), options=[0.90, 0.95, 0.99], value=0.95, key=_state_key(item_id, "conf"))
             call_kwargs = dict(ci_type=ci_type, confidence_level=confidence_level)
             if ci_type in ("mean_t", "mean_z"):
                 df = _numeric_table(item_id, "data", ["value"], lang=lang)
                 data_arr = _col_to_array(df["value"])
                 call_kwargs["data_input"] = data_arr if len(data_arr) else None
                 if ci_type == "mean_z":
-                    call_kwargs["pop_std"] = st.number_input("Population σ (if known, else leave sample std)", value=1.0, min_value=0.0001, key=_state_key(item_id, "popstd"))
+                    call_kwargs["pop_std"] = st.number_input(t("population_sigma_optional_label", lang), value=1.0, min_value=0.0001, key=_state_key(item_id, "popstd"))
             elif ci_type == "proportion":
-                call_kwargs["x_successes"] = st.number_input("Successes (x)", min_value=0, value=20, step=1, key=_state_key(item_id, "x"))
-                call_kwargs["n_trials"] = st.number_input("Trials (n)", min_value=1, value=50, step=1, key=_state_key(item_id, "n"))
+                call_kwargs["x_successes"] = st.number_input(t("successes_label", lang), min_value=0, value=20, step=1, key=_state_key(item_id, "x"))
+                call_kwargs["n_trials"] = st.number_input(t("trials_label", lang), min_value=1, value=50, step=1, key=_state_key(item_id, "n"))
             elif ci_type == "diff_means":
                 variance_mode = st.selectbox(
-                    "Variance assumption",
+                    t("variance_assumption_label", lang),
                     ["welch", "pooled", "known"],
                     format_func=lambda v: {
-                        "welch": "Unequal variances (Welch)",
-                        "pooled": "Equal variances (pooled)",
-                        "known": "Known population variances (Z)"
+                        "welch": t("variance_welch_label", lang),
+                        "pooled": t("variance_pooled_label", lang),
+                        "known": t("variance_known_label", lang)
                     }[v],
                     key=_state_key(item_id, "varmode"))
                 df = _numeric_table(item_id, "data", ["Group 1", "Group 2"], lang=lang)
@@ -328,40 +337,44 @@ def render_detail(suite_key, item_id):
                     call_kwargs["ci_type"] = "diff_means_z"
                     c1, c2 = st.columns(2)
                     with c1:
-                        call_kwargs["pop_std"] = st.number_input("Population σ₁", value=1.0, min_value=0.0001, key=_state_key(item_id, "popstd1"))
+                        call_kwargs["pop_std"] = st.number_input(t("population_sigma1_label", lang), value=1.0, min_value=0.0001, key=_state_key(item_id, "popstd1"))
                     with c2:
-                        call_kwargs["pop_std2"] = st.number_input("Population σ₂", value=1.0, min_value=0.0001, key=_state_key(item_id, "popstd2"))
+                        call_kwargs["pop_std2"] = st.number_input(t("population_sigma2_label", lang), value=1.0, min_value=0.0001, key=_state_key(item_id, "popstd2"))
             elif ci_type == "diff_proportions":
                 c1, c2 = st.columns(2)
                 with c1:
-                    call_kwargs["x_successes"] = st.number_input("Successes 1 (x1)", min_value=0, value=20, step=1, key=_state_key(item_id, "x1"))
-                    call_kwargs["n_trials"] = st.number_input("Trials 1 (n1)", min_value=1, value=50, step=1, key=_state_key(item_id, "n1"))
+                    call_kwargs["x_successes"] = st.number_input(t("successes_group1_label", lang), min_value=0, value=20, step=1, key=_state_key(item_id, "x1"))
+                    call_kwargs["n_trials"] = st.number_input(t("trials_group1_label", lang), min_value=1, value=50, step=1, key=_state_key(item_id, "n1"))
                 with c2:
-                    call_kwargs["x_successes2"] = st.number_input("Successes 2 (x2)", min_value=0, value=25, step=1, key=_state_key(item_id, "x2"))
-                    call_kwargs["n_trials2"] = st.number_input("Trials 2 (n2)", min_value=1, value=50, step=1, key=_state_key(item_id, "n2"))
+                    call_kwargs["x_successes2"] = st.number_input(t("successes_group2_label", lang), min_value=0, value=25, step=1, key=_state_key(item_id, "x2"))
+                    call_kwargs["n_trials2"] = st.number_input(t("trials_group2_label", lang), min_value=1, value=50, step=1, key=_state_key(item_id, "n2"))
 
         elif entry == "SAMPLE_SIZE":
-            calc_type = st.selectbox("Calculate sample size for", ["mean", "proportion"], key=_state_key(item_id, "calctype"))
-            confidence_level = st.select_slider("Confidence level", options=[0.90, 0.95, 0.99], value=0.95, key=_state_key(item_id, "conf"))
-            margin_of_error = st.number_input("Desired margin of error", value=0.05, min_value=0.0001, key=_state_key(item_id, "moe"))
+            calc_type = st.selectbox(t("calc_sample_size_for_label", lang), ["mean", "proportion"],
+                                     format_func=lambda v: t("center_mean_label", lang) if v == "mean" else t("ci_proportion_label", lang),
+                                     key=_state_key(item_id, "calctype"))
+            confidence_level = st.select_slider(t("confidence_level_label", lang), options=[0.90, 0.95, 0.99], value=0.95, key=_state_key(item_id, "conf"))
+            margin_of_error = st.number_input(t("margin_of_error_label", lang), value=0.05, min_value=0.0001, key=_state_key(item_id, "moe"))
             call_kwargs = dict(calc_type=calc_type, margin_of_error=margin_of_error, confidence_level=confidence_level)
             if calc_type == "mean":
-                call_kwargs["pop_std"] = st.number_input("Estimated population σ", value=1.0, min_value=0.0001, key=_state_key(item_id, "popstd"))
+                call_kwargs["pop_std"] = st.number_input(t("estimated_pop_sigma_label", lang), value=1.0, min_value=0.0001, key=_state_key(item_id, "popstd"))
             else:
-                call_kwargs["estimated_prop"] = st.slider("Estimated proportion p̂", 0.0, 1.0, 0.5, key=_state_key(item_id, "phat"))
+                call_kwargs["estimated_prop"] = st.slider(t("estimated_proportion_phat_label", lang), 0.0, 1.0, 0.5, key=_state_key(item_id, "phat"))
 
         elif entry == "RUNS":
             df = _numeric_table(item_id, "data", ["value"], lang=lang)
             data_arr = _col_to_array(df["value"])
-            cutoff = st.selectbox("Cutoff type", ["median", "mean", "custom"], key=_state_key(item_id, "cutoff"))
+            cutoff = st.selectbox(t("cutoff_type_label", lang), ["median", "mean", "custom"],
+                                    format_func=lambda v: {"median": t("center_median_label", lang), "mean": t("center_mean_label", lang), "custom": t("cutoff_custom_label", lang)}[v],
+                                    key=_state_key(item_id, "cutoff"))
             alpha, _ = _alpha_tail_inputs(item_id, tails=False, lang=lang)
             call_kwargs = dict(data_input=data_arr, cutoff=cutoff, alpha=alpha)
             if cutoff == "custom":
-                call_kwargs["custom_cutoff"] = st.number_input("Custom cutoff value", value=0.0, key=_state_key(item_id, "cc"))
+                call_kwargs["custom_cutoff"] = st.number_input(t("custom_cutoff_value_label", lang), value=0.0, key=_state_key(item_id, "cc"))
 
         elif entry == "FACTOR_GRID":
-            n_rows = st.number_input("Number of Factor A levels (rows)", min_value=2, max_value=10, value=3, step=1, key=_state_key(item_id, "nrows"))
-            n_cols = st.number_input("Number of Factor B levels (columns)", min_value=2, max_value=10, value=3, step=1, key=_state_key(item_id, "ncols"))
+            n_rows = st.number_input(t("factor_a_levels_rows_label", lang), min_value=2, max_value=10, value=3, step=1, key=_state_key(item_id, "nrows"))
+            n_cols = st.number_input(t("factor_b_levels_cols_label", lang), min_value=2, max_value=10, value=3, step=1, key=_state_key(item_id, "ncols"))
             cols = [f"B{i+1}" for i in range(int(n_cols))]
             df = _numeric_table(item_id, "data", cols, min_rows=int(n_rows), lang=lang)
             mat = df.head(int(n_rows))[cols].apply(pd.to_numeric, errors="coerce").to_numpy(dtype=float)
@@ -370,9 +383,9 @@ def render_detail(suite_key, item_id):
 
         elif entry == "TWOWAY_REP":
             alpha, _ = _alpha_tail_inputs(item_id, tails=False, lang=lang)
-            n_rows = st.number_input("Number of Factor A levels (rows)", min_value=2, max_value=10, value=2, step=1, key=_state_key(item_id, "twrep_nrows"))
-            n_cols = st.number_input("Number of Factor B levels (columns)", min_value=2, max_value=10, value=2, step=1, key=_state_key(item_id, "twrep_ncols"))
-            n_rep = st.number_input("Replicates per cell", min_value=2, max_value=20, value=2, step=1, key=_state_key(item_id, "twrep_nrep"))
+            n_rows = st.number_input(t("factor_a_levels_rows_label", lang), min_value=2, max_value=10, value=2, step=1, key=_state_key(item_id, "twrep_nrows"))
+            n_cols = st.number_input(t("factor_b_levels_cols_label", lang), min_value=2, max_value=10, value=2, step=1, key=_state_key(item_id, "twrep_ncols"))
+            n_rep = st.number_input(t("replicates_per_cell_label", lang), min_value=2, max_value=20, value=2, step=1, key=_state_key(item_id, "twrep_nrep"))
             st.caption(t("grid_comma_caption", lang).format(n=int(n_rep)))
             grid_cols = [f"B{i+1}" for i in range(int(n_cols))]
             grid_df = _numeric_table(item_id, "grid", grid_cols, min_rows=int(n_rows), lang=lang)
@@ -397,14 +410,14 @@ def render_detail(suite_key, item_id):
             call_kwargs = dict(df_data=clean, factor_a_col="FactorA", factor_b_col="FactorB", response_col="Response", alpha=alpha) if not clean.empty else None
 
         elif entry == "MATRIX_VARS":
-            n_vars = st.number_input("Number of variables", min_value=2, max_value=8, value=3, step=1, key=_state_key(item_id, "nvars"))
+            n_vars = st.number_input(t("number_of_variables_label", lang), min_value=2, max_value=8, value=3, step=1, key=_state_key(item_id, "nvars"))
             cols = [f"Var{i+1}" for i in range(int(n_vars))]
             df = _numeric_table(item_id, "data", cols, lang=lang)
             clean = df.apply(pd.to_numeric, errors="coerce").dropna()
             call_kwargs = dict(data_frame=clean, var_cols=cols)
 
         elif entry == "MULTI_REG":
-            n_pred = st.number_input("Number of predictors (X)", min_value=1, max_value=8, value=2, step=1, key=_state_key(item_id, "npred"))
+            n_pred = st.number_input(t("number_of_predictors_label", lang), min_value=1, max_value=8, value=2, step=1, key=_state_key(item_id, "npred"))
             x_cols = [f"X{i+1}" for i in range(int(n_pred))]
             cols = ["Y"] + x_cols
             df = _numeric_table(item_id, "data", cols, lang=lang)
@@ -453,8 +466,8 @@ def render_detail(suite_key, item_id):
             call_kwargs["alpha"] = alpha
 
         elif entry == "CONTINGENCY":
-            n_rows = st.number_input("Number of rows", min_value=2, max_value=10, value=2, step=1, key=_state_key(item_id, "nrows"))
-            n_cols = st.number_input("Number of columns", min_value=2, max_value=10, value=2, step=1, key=_state_key(item_id, "ncols"))
+            n_rows = st.number_input(t("number_of_rows_label", lang), min_value=2, max_value=10, value=2, step=1, key=_state_key(item_id, "nrows"))
+            n_cols = st.number_input(t("number_of_columns_label", lang), min_value=2, max_value=10, value=2, step=1, key=_state_key(item_id, "ncols"))
             cols = [f"Col{i+1}" for i in range(int(n_cols))]
             df = _numeric_table(item_id, "data", cols, min_rows=int(n_rows), lang=lang)
             mat = df.head(int(n_rows))[cols].apply(pd.to_numeric, errors="coerce").to_numpy(dtype=float)
