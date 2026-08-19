@@ -1,15 +1,15 @@
 """
-Known-answer tests for tests/nonparametric/*.py, verified against scipy.stats
+Known-answer tests for statistical_tests/nonparametric/*.py, verified against scipy.stats
 equivalents and hand-countable cases where scipy's convention differs.
 """
 import pytest
 from scipy import stats as sst
 
-from tests.nonparametric.mann_whitney import run_mann_whitney
-from tests.nonparametric.wilcoxon_signed_rank import run_wilcoxon_signed_rank
-from tests.nonparametric.kruskal_wallis import run_kruskal_wallis
-from tests.nonparametric.sign_test import run_sign_test
-from tests.nonparametric.runs_test import run_runs_test
+from statistical_tests.nonparametric.mann_whitney import run_mann_whitney
+from statistical_tests.nonparametric.wilcoxon_signed_rank import run_wilcoxon_signed_rank
+from statistical_tests.nonparametric.kruskal_wallis import run_kruskal_wallis
+from statistical_tests.nonparametric.sign_test import run_sign_test
+from statistical_tests.nonparametric.runs_test import run_runs_test
 
 
 def test_mann_whitney_matches_scipy():

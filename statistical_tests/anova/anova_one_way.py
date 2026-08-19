@@ -10,8 +10,8 @@ from statsmodels.stats.multicomp import pairwise_tukeyhsd
 from core.helpers import parse_numeric_input, format_p_value, build_conclusion
 from core.param_validation import validate_range
 from i18n.translations import t as tt
-from tests.anova.bartlett_test import run_bartlett_test
-from tests.anova.levene_test import run_levene_test
+from statistical_tests.anova.bartlett_test import run_bartlett_test
+from statistical_tests.anova.levene_test import run_levene_test
 from laws.continuous.f_distribution import critical_value as f_critical_value
 
 def run_anova_one_way(groups: list, group_labels: list = None, alpha: float = 0.05, lang: str = "en") -> dict:

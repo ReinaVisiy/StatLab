@@ -1,5 +1,5 @@
 """
-Known-answer tests for tests/parametric/*.py.
+Known-answer tests for statistical_tests/parametric/*.py.
 
 Expected statistics are computed independently in this file using scipy.stats
 directly, mirroring the textbook formulas rather than re-deriving via the
@@ -10,15 +10,15 @@ import math
 import pytest
 from scipy import stats as sst
 
-from tests.parametric.z_test_one_sample import run_z_test_one_sample
-from tests.parametric.t_test_one_sample import run_t_test_one_sample
-from tests.parametric.t_test_two_sample import run_t_test_two_sample
-from tests.parametric.t_test_paired import run_t_test_paired
-from tests.parametric.f_test_variance import run_f_test_variance
-from tests.parametric.z_test_one_proportion import run_z_test_one_proportion
-from tests.parametric.z_test_two_proportion import run_z_test_two_proportion
-from tests.parametric.confidence_interval import run_confidence_interval
-from tests.parametric.sample_size_calculator import run_sample_size_calculator
+from statistical_tests.parametric.z_test_one_sample import run_z_test_one_sample
+from statistical_tests.parametric.t_test_one_sample import run_t_test_one_sample
+from statistical_tests.parametric.t_test_two_sample import run_t_test_two_sample
+from statistical_tests.parametric.t_test_paired import run_t_test_paired
+from statistical_tests.parametric.f_test_variance import run_f_test_variance
+from statistical_tests.parametric.z_test_one_proportion import run_z_test_one_proportion
+from statistical_tests.parametric.z_test_two_proportion import run_z_test_two_proportion
+from statistical_tests.parametric.confidence_interval import run_confidence_interval
+from statistical_tests.parametric.sample_size_calculator import run_sample_size_calculator
 
 
 def test_z_test_one_sample_statistic():

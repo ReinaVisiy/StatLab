@@ -1,5 +1,5 @@
 """
-Known-answer tests for tests/anova/*.py, verified independently against
+Known-answer tests for statistical_tests/anova/*.py, verified independently against
 scipy.stats (one-way ANOVA, Bartlett, Levene) and hand-computed sums of
 squares for the two-way, no-replication case.
 """
@@ -7,12 +7,12 @@ import numpy as np
 import pytest
 from scipy import stats as sst
 
-from tests.anova.anova_one_way import run_anova_one_way
-from tests.anova.anova_two_way_no_replication import run_anova_two_way_no_replication
-from tests.anova.bartlett_test import run_bartlett_test
-from tests.anova.levene_test import run_levene_test
-from tests.anova.brown_forsythe_test import run_brown_forsythe_test
-from tests.anova.cochran_c_test import run_cochran_c_test
+from statistical_tests.anova.anova_one_way import run_anova_one_way
+from statistical_tests.anova.anova_two_way_no_replication import run_anova_two_way_no_replication
+from statistical_tests.anova.bartlett_test import run_bartlett_test
+from statistical_tests.anova.levene_test import run_levene_test
+from statistical_tests.anova.brown_forsythe_test import run_brown_forsythe_test
+from statistical_tests.anova.cochran_c_test import run_cochran_c_test
 
 
 def test_anova_one_way_matches_scipy_f_oneway():

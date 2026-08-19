@@ -4,12 +4,12 @@ Exports: run_gof_standard_normal
 Reuses: laws.continuous.standard_normal.run_standard_normal_calc for the
 CDF/tail probabilities via the shared build_continuous_categories() helper
 (mu and sigma are fixed to 0 and 1, never estimated), and the shared
-chi-square engine in tests.goodness_of_fit._gof_shared.
+chi-square engine in statistical_tests.goodness_of_fit._gof_shared.
 """
 from core.helpers import parse_numeric_input
 from core.param_validation import validate_range
 from laws.continuous.standard_normal import run_standard_normal_calc
-from tests.goodness_of_fit._gof_shared import (
+from statistical_tests.goodness_of_fit._gof_shared import (
     chi_square_gof_core, build_continuous_categories, count_continuous_observations
 )
 from i18n.translations import t as tt

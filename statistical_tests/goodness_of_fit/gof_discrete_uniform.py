@@ -2,13 +2,13 @@
 Discrete Uniform Goodness-of-Fit Test Module.
 Exports: run_gof_discrete_uniform
 Reuses: laws.discrete.discrete_uniform.run_discrete_uniform_calc for the
-PMF, and the shared chi-square engine in tests.goodness_of_fit._gof_shared.
+PMF, and the shared chi-square engine in statistical_tests.goodness_of_fit._gof_shared.
 """
 import numpy as np
 from core.helpers import parse_numeric_input
 from core.param_validation import validate_range
 from laws.discrete.discrete_uniform import run_discrete_uniform_calc
-from tests.goodness_of_fit._gof_shared import chi_square_gof_core
+from statistical_tests.goodness_of_fit._gof_shared import chi_square_gof_core
 from i18n.translations import t as tt
 
 

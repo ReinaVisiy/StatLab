@@ -89,7 +89,7 @@ The app will open at `http://localhost:8501`.
 
 ## Running tests
 
-A pytest suite in `test_suite/` checks known-answer inputs (and, where
+A pytest suite in `tests/` checks known-answer inputs (and, where
 applicable, cross-checks against scipy directly) for the core discrete/
 continuous laws, descriptive stats, parametric/non-parametric tests, and
 ANOVA, plus a registry smoke test that every registered tool actually
@@ -98,7 +98,7 @@ goodness-of-fit modules (contributions welcome).
 
 ```bash
 pip install -r requirements.txt pytest
-pytest test_suite/ -q
+pytest tests/ -q
 ```
 
 ## Usage guide
@@ -140,7 +140,7 @@ StatLab/
 │   ├── discrete/                   # 8 discrete probability laws
 │   └── continuous/                 # 12 continuous probability laws
 ├── descriptive/                    # Univariate/bivariate descriptive stats
-├── tests/
+├── statistical_tests/
 │   ├── parametric/                 # z/t/F tests, CI, sample size
 │   ├── nonparametric/              # Mann-Whitney, Wilcoxon, Kruskal-Wallis...
 │   ├── anova/                      # One-way, two-way, Bartlett, Levene
@@ -148,7 +148,7 @@ StatLab/
 │   ├── regression/                 # Simple/multiple/polynomial regression
 │   └── goodness_of_fit/            # GOF test for every law, plus chi-square
 │                                    # independence/homogeneity tests
-├── test_suite/                     # pytest suite (190 tests)
+├── tests/                          # pytest suite (190 tests)
 ├── requirements.txt
 ├── .gitignore
 └── README.md

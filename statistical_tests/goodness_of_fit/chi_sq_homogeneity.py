@@ -12,7 +12,7 @@ differ only in sampling design and hypothesis wording:
     each measured on ONE categorical variable (the columns)
     ("Do these populations share the same distribution across categories?").
 """
-from tests.goodness_of_fit.chi_sq_independence import (
+from statistical_tests.goodness_of_fit.chi_sq_independence import (
     compute_contingency_chi_square,
 )
 from core.helpers import format_p_value

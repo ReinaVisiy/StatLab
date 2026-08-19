@@ -3,13 +3,13 @@ Multinomial Goodness-of-Fit Test Module.
 Exports: run_gof_multinomial
 Reuses: laws.discrete.multinomial.run_multinomial_calc (to report the joint
 PMF of the observed count vector as a diagnostic), and the shared
-chi-square engine in tests.goodness_of_fit._gof_shared.
+chi-square engine in statistical_tests.goodness_of_fit._gof_shared.
 """
 import numpy as np
 from core.helpers import parse_numeric_input
 from core.param_validation import validate_range
 from laws.discrete.multinomial import run_multinomial_calc
-from tests.goodness_of_fit._gof_shared import chi_square_gof_core
+from statistical_tests.goodness_of_fit._gof_shared import chi_square_gof_core
 
 
 def run_gof_multinomial(observed_counts, hypothesized_probs, category_labels=None, alpha: float = 0.05, lang: str = "en") -> dict:

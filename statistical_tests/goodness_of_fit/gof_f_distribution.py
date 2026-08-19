@@ -3,12 +3,12 @@ F Distribution Goodness-of-Fit Test Module.
 Exports: run_gof_f_distribution
 Reuses: laws.continuous.f_distribution.run_f_distribution_calc for the CDF
 via the shared build_continuous_categories() helper, and the shared
-chi-square engine in tests.goodness_of_fit._gof_shared.
+chi-square engine in statistical_tests.goodness_of_fit._gof_shared.
 """
 from core.helpers import parse_numeric_input
 from core.param_validation import validate_range, validate_positive
 from laws.continuous.f_distribution import run_f_distribution_calc
-from tests.goodness_of_fit._gof_shared import (
+from statistical_tests.goodness_of_fit._gof_shared import (
     chi_square_gof_core, build_continuous_categories, count_continuous_observations
 )
 from i18n.translations import t as tt

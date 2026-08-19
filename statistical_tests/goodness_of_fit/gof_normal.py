@@ -3,13 +3,13 @@ Normal Goodness-of-Fit Test Module.
 Exports: run_gof_normal
 Reuses: laws.continuous.normal.run_normal_calc for the CDF/tail
 probabilities via the shared build_continuous_categories() helper, and the
-shared chi-square engine in tests.goodness_of_fit._gof_shared.
+shared chi-square engine in statistical_tests.goodness_of_fit._gof_shared.
 """
 import numpy as np
 from core.helpers import parse_numeric_input
 from core.param_validation import validate_range
 from laws.continuous.normal import run_normal_calc
-from tests.goodness_of_fit._gof_shared import (
+from statistical_tests.goodness_of_fit._gof_shared import (
     chi_square_gof_core, build_continuous_categories, count_continuous_observations
 )
 from i18n.translations import t as tt
